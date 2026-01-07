@@ -1,0 +1,65 @@
+package Review;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+public class HierarchtTransversal {
+	
+	    
+	    // Recursive traversal using flatMap
+	    public static Stream<Employee> traverse(Employee e) {
+	        return Stream.concat(
+	            Stream.of(e), // include current employee
+	            e.getSubordinates().stream().flatMap(HierarchtTransversal::traverse) // recurse
+	        );
+	    }
+
+	    public static void main(String[] args) {
+	        // Build hierarchy
+	        Employee ceo = new Employee("CEO");
+	        Employee managerA = new Employee("Manager A");
+	        Employee managerB = new Employee("Manager B");
+	        Employee empA1 = new Employee("Employee A1");
+	        Employee empA2 = new Employee("Employee A2");
+	        Employee empB1 = new Employee("Employee B1");
+
+	        ceo.addSubordinate(managerA);
+	        ceo.addSubordinate(managerB);
+	        managerA.addSubordinate(empA1);
+	        managerA.addSubordinate(empA2);
+	        managerB.addSubordinate(empB1);
+
+	        // Traverse hierarchy
+	        List<String> allEmployees = traverse(ceo)
+	                                    .map(Employee::getName)
+	                                    .collect(Collectors.toList());
+
+	        System.out.println("All employees: " + allEmployees);
+	    }
+	}
+
+	
+
+	class Employee1 {
+	    private String name;
+	    private List<Employee1> subordinates;
+
+	    public Employee(String name) {
+	        this.name = name;
+	        this.subordinates = new ArrayList<>();
+	    }
+
+	    public String getName() {
+	        return name;
+	    }
+
+	    public List<Employee> getSubordinates() {
+	        return subordinates;
+	    }
+
+	    public void addSubordinate(Employee e) {
+	        subordinates.add(e);
+	    }
+	}
+
+
